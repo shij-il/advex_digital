@@ -20,8 +20,8 @@ export const PACKAGES: Package[] = [
       "Quick Brand Awareness",
       "Standard Ad Rotation",
     ],
-    audience: "For newly opening businesses",
-    note: "Meant for newly opening firms.",
+    // audience: "For newly opening businesses",
+    // note: "Meant for newly opening firms.",
   },
   {
     name: "Booster",
