@@ -6,12 +6,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PACKAGES } from "@/lib/packages";
 import PackageCard from "@/components/ui/PackageCard";
 import EventsCard from "@/components/ui/EventsCard";
+import OfferBanner from "@/components/ui/OfferBanner";
+import { useOffer } from "@/lib/offer";
+import { OFFER_END_LABEL } from "@/lib/packages";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Packages() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const offer = useOffer();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -52,19 +56,23 @@ export default function Packages() {
         <p className="mb-3 text-xs font-semibold tracking-widest text-cy">PACKAGES</p>
         <h2 className="font-head text-3xl font-bold text-white md:text-4xl">Choose your campaign</h2>
       </div>
+
+      <OfferBanner offer={offer} />
+
       <div
         ref={trackRef}
         className="mx-auto grid w-full max-w-md grid-cols-1 gap-8 sm:max-w-3xl sm:grid-cols-2 lg:max-w-6xl lg:grid-cols-4 lg:gap-5"
       >
         {PACKAGES.map((p) => (
           <div key={p.name} data-reveal-sm>
-            <PackageCard pkg={p} />
+            <PackageCard pkg={p} offer={offer.active} />
           </div>
         ))}
       </div>
 
       <p className="mx-auto mt-6 w-full max-w-md text-center text-xs leading-5 text-muted sm:max-w-3xl lg:max-w-6xl">
         * All package prices are exclusive of GST. 18% GST is applicable on every package.
+        {offer.active && <> Offer valid till {OFFER_END_LABEL}.</>}
       </p>
 
       {/* Events & functions: below the four cards, after them on phones */}

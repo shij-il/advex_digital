@@ -5,8 +5,17 @@ import type { Package } from "@/lib/packages";
 import { waLink } from "@/lib/whatsapp";
 import CountUp from "@/components/ui/CountUp";
 
-export default function PackageCard({ pkg }: { pkg: Package }) {
+export default function PackageCard({
+  pkg,
+  offer = false,
+}: {
+  pkg: Package;
+  offer?: boolean;
+}) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const showOffer = offer && pkg.offerPrice !== undefined;
+  const offerPrice = pkg.offerPrice ?? pkg.price;
+  const saving = pkg.price - offerPrice;
 
   function tiltAt(clientX: number, clientY: number) {
     const el = cardRef.current;
@@ -53,9 +62,31 @@ export default function PackageCard({ pkg }: { pkg: Package }) {
         {pkg.description}
       </p>
 
-      <p className="gtext mb-4 text-3xl font-bold">
-        <CountUp to={pkg.price} />
-      </p>
+      {showOffer ? (
+        <div className="mb-4 border-b border-dashed border-[#BDE8FF]/25 pb-4">
+          {/* old price, struck through */}
+          <s className="relative inline-block text-lg font-medium text-[#7d879e] no-underline">
+            ₹{pkg.price.toLocaleString("en-IN")}
+            <span
+              aria-hidden
+              className="absolute -left-1 -right-1 top-1/2 h-[2px] -rotate-[8deg] rounded bg-[#ff5a6e]"
+            />
+          </s>
+
+          {/* new offer price */}
+          <p className="mt-1 bg-gradient-to-b from-white to-[#BDE8FF] bg-clip-text text-3xl font-bold text-transparent">
+            <CountUp to={offerPrice} />
+          </p>
+
+          <span className="mt-3 inline-flex rounded-lg bg-gradient-to-r from-[#BDE8FF] to-[#6EC6FF] px-3 py-1.5 text-[11px] font-bold tracking-wide text-[#07101e] shadow-[0_6px_18px_rgba(189,232,255,0.28)]">
+            SAVE ₹{saving.toLocaleString("en-IN")}
+          </span>
+        </div>
+      ) : (
+        <p className="gtext mb-4 text-3xl font-bold">
+          <CountUp to={pkg.price} />
+        </p>
+      )}
 
       <ul className="mb-6 flex-1 space-y-2 text-sm text-muted">
         {pkg.features.map((f) => (
@@ -72,10 +103,14 @@ export default function PackageCard({ pkg }: { pkg: Package }) {
       )}
 
       <a
-        href={waLink(pkg)}
+        href={waLink(pkg, showOffer)}
         target="_blank"
         rel="noreferrer"
-        className="rounded-full bg-gradient-to-r from-bl to-cy py-3 text-center text-sm font-semibold transition-transform hover:scale-[1.02]"
+        className={`rounded-full py-3 text-center text-sm font-semibold transition-transform hover:scale-[1.02] ${
+          showOffer && pkg.popular
+            ? "bg-gradient-to-r from-[#BDE8FF] to-[#6EC6FF] text-[#07101e]"
+            : "bg-gradient-to-r from-bl to-cy"
+        }`}
       >
         Book via WhatsApp
       </a>
