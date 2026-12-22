@@ -1,8 +1,8 @@
 export type Package = {
   name: string;
   duration: string;
-  price: number;       // regular price
-  offerPrice?: number; // festive offer price (shown while the offer is running)
+  price: number;       // regular price (shown struck through while the offer runs)
+  offerPrice?: number; // offer price; delete this line to run a package at regular price
   description: string;
   features: string[];
   popular?: boolean;
@@ -10,13 +10,10 @@ export type Package = {
   note?: string;     // eligibility line shown under the description
 };
 
-// ---- Christmas & New Year offer --------------------------------------------
-// Offer ends 5 Jan 2027, 11:59:59 PM IST. After this moment the site shows the
-// regular prices again automatically (no redeploy needed).
-// To change the date later, edit OFFER_END only.
-export const OFFER_END = "2027-01-05T23:59:59+05:30";
-export const OFFER_END_MS = new Date(OFFER_END).getTime();
-export const OFFER_END_LABEL = "5 January 2027";
+// ---- OFFER SETTINGS ------------------------------------------------------
+// true  = offer prices + struck-through old prices + banner are shown
+// false = site shows the regular prices and no banner
+export const OFFER_ACTIVE = true;
 
 export const PACKAGES: Package[] = [
   {
@@ -37,7 +34,7 @@ export const PACKAGES: Package[] = [
     name: "Booster",
     duration: "30 Days",
     price: 12999,
-    offerPrice: 10999,
+    offerPrice: 9999,
     description: "Build consistent awareness throughout the month.",
     features: [
       "Consistent Brand Exposure",
@@ -50,7 +47,7 @@ export const PACKAGES: Package[] = [
     name: "Season",
     duration: "90 Days",
     price: 36999,
-    offerPrice: 33999,
+    offerPrice: 28999,
     description: "Strengthen recognition with extended campaigns.",
     features: [
       "Extended Campaign Reach",
@@ -62,7 +59,7 @@ export const PACKAGES: Package[] = [
     name: "Landmark",
     duration: "180 Days",
     price: 70999,
-    offerPrice: 64999,
+    offerPrice: 56999,
     description: "Establish a lasting presence in the market.",
     features: [
       "Strong Market Presence",
